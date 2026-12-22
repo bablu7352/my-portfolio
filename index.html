@@ -1,107 +1,339 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Personal portfolio and contact links.">
-  <meta name="theme-color" content="#101712">
-  <title>Your Name | Personal Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful Maroon Girl</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #17291d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.scene {
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+  background: #b9dcae;
+  box-shadow: 0 0 30px #0008;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.flower {
+  animation: sway 3s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+@keyframes sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+.eye-open {
+  animation: blink 4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes blink {
+  0%, 44%, 48%, 100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.08);
+  }
+}
+
+.dup {
+  animation: moveDup 4s ease-in-out infinite alternate;
+}
+
+@keyframes moveDup {
+  from { transform: translateX(0); }
+  to { transform: translateX(3px); }
+}
+
+</style>
 </head>
+
 <body>
-  <div class="glow glow-a"></div><div class="glow glow-b"></div>
-  <header class="topbar">
-    <a class="logo" href="#home"><span class="logo-mark">Y</span><span>YOUR<span class="green">SPACE</span></span></a>
-    <nav><a href="#about">About</a><a href="#highlights">Highlights</a><a href="#contact" class="nav-contact">Contact <span>↗</span></a></nav>
-  </header>
 
-  <main>
-    <section class="hero wrap" id="home">
-      <div class="hero-copy">
-        <div class="availability"><i></i> WELCOME TO MY PERSONAL SPACE</div>
-        <p class="overline">HELLO, I'M</p>
-        <h1>Your Name<span class="green">.</span></h1>
-        <h2>Creating my own path<span class="green">.</span></h2>
-        <p class="intro">A little about me, the things I love, and the work I'm proud to share. Thanks for stopping by.</p>
-        <div class="actions"><a class="btn primary" href="#contact">Connect with me <span>↗</span></a><a class="btn secondary" href="#about">Discover more <span>↓</span></a></div>
-        <div class="social-shortcuts">
-          <!-- Add your profile URLs in the SOCIAL LINKS section near the bottom of this file. -->
-          <a href="#contact">Instagram <span>↗</span></a><a href="#contact">Facebook <span>↗</span></a><a href="#contact">WhatsApp <span>↗</span></a>
-        </div>
-      </div>
-      <div class="portrait-wrap">
-        <div class="portrait-ring"></div><div class="portrait-card"><img src="assets/profile.png" alt="Your profile photo"></div>
-        <div class="photo-tag"><span class="tag-dot"></span> A LITTLE INTRODUCTION</div>
-        <div class="floating-star">✳</div>
-      </div>
-      <div class="hero-foot"><span>PERSONAL PORTFOLIO</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
+<div class="scene">
 
-    <section class="section wrap" id="about">
-      <div class="section-label">01 / ABOUT ME</div>
-      <div class="about-layout">
-        <h2>Not just a profile.<br><span class="dim">A story in progress.</span></h2>
-        <div class="about-copy">
-          <p>I'm <strong>Your Name</strong>. This is my corner of the internet — a place to introduce myself, share what I do, and make it easy to connect.</p>
-          <p>I'm always learning, meeting new people, and looking forward to new experiences. Feel free to reach out through any of my social links.</p>
-          <span class="signature">GOOD THINGS ARE IN PROGRESS <b>✳</b></span>
-        </div>
-      </div>
-    </section>
+<svg viewBox="0 0 390 700"
+     xmlns="http://www.w3.org/2000/svg">
 
-    <section class="section wrap" id="highlights">
-      <div class="section-label">02 / A FEW HIGHLIGHTS</div>
-      <div class="section-title"><h2>What makes me, <span class="green">me.</span></h2><p>Replace these cards with your interests, work, goals, or achievements.</p></div>
-      <div class="cards">
-        <article class="info-card"><span class="card-number">01</span><div class="card-icon">✦</div><h3>My Interests</h3><p>Share the things you enjoy, the topics you follow, and what inspires you.</p><span class="card-line"></span></article>
-        <article class="info-card"><span class="card-number">02</span><div class="card-icon">↗</div><h3>My Journey</h3><p>Add a few words about your education, career, business, or personal journey.</p><span class="card-line"></span></article>
-        <article class="info-card"><span class="card-number">03</span><div class="card-icon">◎</div><h3>My Goals</h3><p>Tell visitors what you're working towards and what opportunities excite you.</p><span class="card-line"></span></article>
-      </div>
-    </section>
+<defs>
 
-    <section class="contact-section" id="contact">
-      <div class="wrap contact-inner">
-        <div class="section-label">03 / LET'S CONNECT</div>
-        <h2>One tap away<br>from a <span class="green">conversation.</span></h2>
-        <p>Add your real social media links below in the code. These buttons are ready for your profiles.</p>
-        <div class="contact-links">
-          <a class="contact-link" id="instagram" href="#" target="_blank" rel="noopener"><span class="social-icon">◎</span><span><small>FOLLOW ME ON</small><strong>Instagram</strong></span><b>↗</b></a>
-          <a class="contact-link" id="facebook" href="#" target="_blank" rel="noopener"><span class="social-icon">f</span><span><small>FIND ME ON</small><strong>Facebook</strong></span><b>↗</b></a>
-          <a class="contact-link" id="whatsapp" href="#" target="_blank" rel="noopener"><span class="social-icon">◔</span><span><small>MESSAGE ME ON</small><strong>WhatsApp</strong></span><b>↗</b></a>
-        </div>
-        <div class="contact-note">Looking forward to hearing from you <span>✳</span></div>
-        <div class="bottom-line"><span>YOUR NAME · PERSONAL PORTFOLIO</span><a href="#home">BACK TO TOP ↑</a></div>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap footer"><a class="logo" href="#home"><span class="logo-mark">Y</span><span>YOUR<span class="green">SPACE</span></span></a><span>© <b id="year"></b> Your Name. Made with care.</span></footer>
+<linearGradient id="dress" x2="1" y2="1">
+  <stop stop-color="#8c1745"/>
+  <stop offset=".5" stop-color="#a81750"/>
+  <stop offset="1" stop-color="#620d35"/>
+</linearGradient>
 
-  <script>
-    // ==================== PERSONAL DETAILS ====================
-    // Replace the sample name in this file with your own name.
-    // Add your profile links below. Keep the quotes around each URL.
-    const SOCIAL_LINKS = {
-      instagram: "https://www.instagram.com/YOUR_USERNAME/",
-      facebook: "https://www.facebook.com/YOUR_PROFILE/",
-      whatsapp: "https://wa.me/91XXXXXXXXXX" // country code + number, digits only
-    };
+<linearGradient id="skin" x2="1" y2="1">
+  <stop stop-color="#f5c3a2"/>
+  <stop offset="1" stop-color="#c98265"/>
+</linearGradient>
 
-    // Buttons become active automatically after you add your real links.
-    for (const [network, url] of Object.entries(SOCIAL_LINKS)) {
-      const link = document.getElementById(network);
-      if (url && !url.includes("YOUR_") && !url.includes("XXXXXXXXXX")) {
-        link.href = url;
-      } else {
-        link.addEventListener("click", event => {
-          event.preventDefault();
-          alert("Please add your " + network + " link in index.html first.");
-        });
-      }
-    }
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<linearGradient id="hair" x2="1" y2="1">
+  <stop stop-color="#29202a"/>
+  <stop offset="1" stop-color="#08090e"/>
+</linearGradient>
+
+<radialGradient id="garden">
+  <stop stop-color="#b6dba1"/>
+  <stop offset="1" stop-color="#427c43"/>
+</radialGradient>
+
+</defs>
+
+<!-- Background -->
+<rect width="390" height="700" fill="url(#garden)"/>
+
+<!-- Trees -->
+<path d="M0 0 H390 V220 Q290 160 200 220 Q90 140 0 220Z"
+      fill="#205d31"/>
+
+<g fill="#347e39">
+  <circle cx="25" cy="50" r="65"/>
+  <circle cx="100" cy="25" r="70"/>
+  <circle cx="190" cy="40" r="75"/>
+  <circle cx="320" cy="35" r="85"/>
+  <circle cx="380" cy="150" r="70"/>
+</g>
+
+<g fill="#78ae51">
+  <circle cx="45" cy="105" r="30"/>
+  <circle cx="130" cy="95" r="35"/>
+  <circle cx="260" cy="65" r="35"/>
+  <circle cx="340" cy="130" r="38"/>
+</g>
+
+<!-- Pink flowering tree -->
+<g class="flower" fill="#f00086">
+  <g>
+    <circle cx="20" cy="60" r="12"/>
+    <circle cx="35" cy="50" r="12"/>
+    <circle cx="48" cy="65" r="12"/>
+    <circle cx="32" cy="75" r="12"/>
+    <circle cx="28" cy="62" r="9"/>
+  </g>
+  <g transform="translate(90 75)">
+    <circle cx="0" cy="0" r="13"/>
+    <circle cx="16" cy="-8" r="13"/>
+    <circle cx="28" cy="8" r="13"/>
+    <circle cx="12" cy="22" r="13"/>
+    <circle cx="-8" cy="15" r="13"/>
+  </g>
+  <g transform="translate(35 190)">
+    <circle cx="0" cy="0" r="12"/>
+    <circle cx="15" cy="-10" r="12"/>
+    <circle cx="27" cy="5" r="12"/>
+    <circle cx="12" cy="20" r="12"/>
+    <circle cx="-8" cy="12" r="12"/>
+  </g>
+  <g transform="translate(125 170)">
+    <circle cx="0" cy="0" r="11"/>
+    <circle cx="15" cy="-8" r="11"/>
+    <circle cx="25" cy="7" r="11"/>
+    <circle cx="10" cy="19" r="11"/>
+    <circle cx="-8" cy="10" r="11"/>
+  </g>
+</g>
+
+<!-- Right tree trunk -->
+<path d="M350 0 Q345 100 330 220 L360 220
+         Q370 100 390 70 L390 0Z"
+      fill="#72513b"/>
+
+<!-- Garden wall -->
+<rect y="290" width="390" height="115" fill="#f3e5d8"/>
+<rect y="290" width="390" height="10" fill="#923f50"/>
+<rect y="395" width="390" height="8" fill="#923f50"/>
+
+<!-- Bushes -->
+<g fill="#347c35">
+  <circle cx="20" cy="390" r="45"/>
+  <circle cx="70" cy="380" r="40"/>
+  <circle cx="320" cy="380" r="50"/>
+  <circle cx="375" cy="395" r="42"/>
+</g>
+
+<g fill="#75b64e">
+  <circle cx="35" cy="370" r="17"/>
+  <circle cx="90" cy="395" r="19"/>
+  <circle cx="300" cy="375" r="20"/>
+  <circle cx="360" cy="365" r="19"/>
+</g>
+
+<!-- Ground -->
+<rect y="405" width="390" height="295" fill="#c8c5b8"/>
+
+<path d="M0 450 Q190 420 390 450"
+      stroke="#b1aa9b" fill="none" stroke-width="4"/>
+
+<!-- Hair behind head -->
+<path d="M153 170 Q145 105 195 108
+ Q245 110 240 180 L235 245
+ L155 245Z" fill="url(#hair)"/>
+
+<!-- Body dress -->
+<path d="M155 205
+ Q195 190 235 205
+ L260 245
+ Q300 350 340 530
+ Q360 600 375 660
+ Q195 705 15 660
+ Q40 560 65 460
+ Q90 330 130 245Z"
+ fill="url(#dress)"/>
+
+<!-- Dress upper body -->
+<path d="M150 200 L240 200
+ Q255 235 270 330
+ L120 330 Q130 250 150 200Z"
+ fill="#941442"/>
+
+<!-- Neck -->
+<path d="M177 185 L215 185 L215 225
+ Q195 245 177 225Z" fill="url(#skin)"/>
+
+<!-- Face -->
+<ellipse cx="196" cy="159" rx="43" ry="53"
+ fill="url(#skin)"/>
+
+<!-- Ears -->
+<ellipse cx="151" cy="163" rx="8" ry="13" fill="#d99a7c"/>
+<ellipse cx="241" cy="163" rx="8" ry="13" fill="#d99a7c"/>
+
+<!-- Hair -->
+<path d="M153 155 Q143 100 193 105
+ Q250 102 239 158
+ Q224 130 210 125
+ Q185 138 157 130Z"
+ fill="url(#hair)"/>
+
+<path d="M194 110 Q192 128 193 137"
+ stroke="#161018" stroke-width="5" fill="none"/>
+
+<!-- Eyebrows -->
+<path d="M166 151 Q179 142 187 151"
+ stroke="#30201c" stroke-width="3" fill="none"/>
+
+<path d="M207 151 Q220 142 229 151"
+ stroke="#30201c" stroke-width="3" fill="none"/>
+
+<!-- Eyes -->
+<g class="eye-open">
+  <ellipse cx="177" cy="161" rx="9" ry="5"
+           fill="white"/>
+  <ellipse cx="217" cy="161" rx="9" ry="5"
+           fill="white"/>
+  <circle cx="178" cy="161" r="3.5" fill="#26171a"/>
+  <circle cx="216" cy="161" r="3.5" fill="#26171a"/>
+  <circle cx="179" cy="160" r="1" fill="white"/>
+  <circle cx="217" cy="160" r="1" fill="white"/>
+</g>
+
+<!-- Nose -->
+<path d="M196 163 L192 179 Q196 183 201 179"
+ stroke="#bd826b" stroke-width="2" fill="none"/>
+
+<!-- Lips -->
+<path d="M184 190 Q196 183 208 190
+ Q196 202 184 190Z" fill="#a20b31"/>
+
+<!-- Bindi and sindoor -->
+<circle cx="196" cy="139" r="3" fill="#c40036"/>
+<path d="M194 113 L198 126" stroke="#d30035" stroke-width="4"/>
+
+<!-- Earrings -->
+<circle cx="151" cy="178" r="9" stroke="#d7a43e"
+        stroke-width="3" fill="none"/>
+<circle cx="241" cy="178" r="9" stroke="#d7a43e"
+        stroke-width="3" fill="none"/>
+
+<!-- Dupatta -->
+<path class="dup"
+ d="M145 205 Q110 220 115 285
+ Q120 440 45 625
+ Q70 655 95 625
+ Q150 460 150 310
+ Q160 240 195 240
+ Q250 260 260 390
+ Q280 530 335 625
+ Q350 640 365 615
+ Q300 430 270 270
+ Q250 210 230 205Z"
+ fill="#b21b50" opacity=".8"/>
+
+<!-- Dress lower layers -->
+<path d="M80 380 Q195 430 310 380
+ L365 650 Q195 690 25 650Z"
+ fill="#9b1545" opacity=".8"/>
+
+<path d="M25 610 Q195 670 365 610
+ L380 665 Q195 710 10 665Z"
+ fill="#701035" opacity=".65"/>
+
+<!-- Arms -->
+<path d="M145 260 Q125 310 150 365
+ L180 400 Q190 405 195 392
+ L170 350 Q160 305 175 275Z"
+ fill="url(#skin)"/>
+
+<path d="M245 260 Q270 315 245 365
+ L215 400 Q205 405 200 392
+ L225 350 Q235 305 215 275Z"
+ fill="url(#skin)"/>
+
+<!-- Hands -->
+<path d="M170 365 Q180 365 196 390
+ Q205 405 195 415 Q180 418 160 400
+ Q150 385 170 365Z"
+ fill="url(#skin)"/>
+
+<path d="M225 365 Q215 365 200 390
+ Q190 405 200 415 Q215 418 235 400
+ Q245 385 225 365Z"
+ fill="url(#skin)"/>
+
+<!-- Bangles -->
+<g fill="none" stroke-width="5">
+  <path d="M146 356 L164 348" stroke="#fff"/>
+  <path d="M148 365 L167 357" stroke="#d5a7b2"/>
+  <path d="M151 374 L170 366" stroke="#fff"/>
+  <path d="M226 348 L246 356" stroke="#fff"/>
+  <path d="M223 357 L244 365" stroke="#d5a7b2"/>
+  <path d="M220 366 L241 374" stroke="#fff"/>
+</g>
+
+<!-- Necklace -->
+<path d="M175 211 Q195 230 215 211"
+ stroke="#e6bd5b" fill="none" stroke-width="2"/>
+<circle cx="195" cy="225" r="3" fill="#e8c15a"/>
+
+</svg>
+</div>
+
 </body>
 </html>
