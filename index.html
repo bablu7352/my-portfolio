@@ -1,334 +1,49 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASCII Blinking Face</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASCII Face — Blinking Portrait</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; background:#fff; color:#000;
+  display:flex; align-items:center; justify-content:center;
+  padding:16px; font-family:monospace;
 }
-
-body {
-  background: #000;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+main{width:100%; max-width:560px; text-align:center}
+h1{font-size:13px; letter-spacing:3px; font-weight:700; margin:0 0 14px}
+#portrait{
+  display:inline-block; margin:0 auto; text-align:left;
+  white-space:pre; color:#000; background:#fff;
+  font-family:"Courier New",monospace; font-size:clamp(4.5px,1.35vw,8px);
+  line-height:1.02; font-weight:700; letter-spacing:0;
 }
-
-.container {
-  width: 100%;
-  max-width: 700px;
-  text-align: center;
-}
-
-canvas {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-h2 {
-  color: #d9d9d9;
-  font-family: monospace;
-  font-size: 13px;
-  letter-spacing: 4px;
-  margin-bottom: 15px;
-}
+p{font-size:11px; color:#555; margin-top:14px}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-<h2>ASCII HUMAN PORTRAIT</h2>
-<canvas id="screen"></canvas>
-</div>
-
+<main>
+<h1>ASCII PORTRAIT · LIVE BLINK</h1>
+<pre id="portrait"></pre>
+<p>made from characters · eyes blink automatically</p>
+</main>
 <script>
+const openFace = 'uzUCUznnJt1UXJJXrjcxnvrjxnzzxjvUUYYvxjuvXnxjjxuruxjcocjcolrnnr\nrzYUXnrxrYUzzJJYzruvXzrjjrvznrzJJCJzxrxrXvuxclljjjccjnUzujnXzn\nxuvJYnnxlxnnvXYXznnXUXnnvXUUXvXzXXvYYJYrvvruuxxxclccjzCUvrnXXn\njxrYYvznxxrrrrrnrnzYYXYUJUrvucujucjxnXnYznrrzYYnjcclcrvXvuuvvn\njjxnXYYUYzrujcjjjuvYJUYnvjoocxxcoocjollrYzvvXUUnjcjjcjxrruxxuu\nxurzUUJCJYznjccocuvYxrcljOQ0Olo00OoOOjxxulnrzzvuclxuxcljunnnux\nuucrzzzzzXYznujljvXvolQQO00G0OQGG00QoccllQcxzzvuclxuxcocunzXrx\nrxOojurnnvUYvvnunrcujoQ0GGGGQ0QQQ0QQ0OoO0OOluvzrjcrXvjcxrnzzrx\nuullccxrrrXYvzzzvuxc0o0G0GG00oOQ0000Q0QQ000OccjXruvXznnvvrvzvr\njxjjxxxrrrvzvXnnrxl0GG0QGGQOclloO00QQ000Q0OOocluvvYUUUUznrvXzv\nuxjxrujunvnnvnunxl0GGGG0OOocjOoxjloO000QQOooOlccjzt1ffCUnxrvXX\nzvuuuccuvzvznjncoOQ0GQOcjxxucQQxznuxco0QQ0OO0Oljllf11fftUruvXX\nYUznulcrvvzzjuulQQQQQoxvXXvnj0OrCLJYzucOQ00OOOllcluCfCCLJnxrnn\nYUJJzuxnnnnxluc0QGGQojnYUzujjoczJCCLJXrcOOO0000ocjOvCCYYYvuuux\nXUCJXnxrrnrcxco0QGG0jnXUJYnrjojnzzzUJXnxcloOQQOolO0jYUXXXzzXXr\nvYJUznuurnnjco0G0G0lxvXvzvnrlounvzzzXYznuloOOOOoco0lnzXzzzYCUz\nuvYYzzvnvXujo000QOocxrruurvuOorXUUYUYYYvuclooooolcOOjrzXzzXXvv\njrzYYJUzzXjoO00OOOoccxnvXUJXouffttfLCCJXujcccloooc00lrnvnnvnuu\nnnnXUJYzznl0QQQ0O0oljvJCCCCCYL111ii1fLLJnjcjjcooooO0luruuuruuu\nfLXzzzvnvu0GGG0O0Q0lnULLfLfft111ii|iitLCzxccjjclo00Oojvzvujjxu\n!|Czrnznrl0GGQ0QQGQxJLfLttttt11iii|||itJzxcllljcloQ0Ocvzvuclcx\ni|fXrnzvuOQGQQOQG00nJLCCtttt1111iii|ii1fUuoOoOjjo0Q00jnrucolcj\nULfXrnvzuOQ00Q000GlzYJUCttt111111iiii11tLYcQ0QojlOo0Gxvrjlcjjr\nrvYvrrvzjQOG0Q080OuYYYYCfft1111111111111tLXcGGQooo0G0uXznvzvrv\nnrruurvvc0lG8088GczYXXJCLtt111111iiiii111fJr080O00QQ0xXUXYUYzz\nrxjjxunncooQ#8#0orzXzYCLf1111iiiii|||||i1tLXj00Q0QG0OuvYYXYXzY\nxlcjxrnrcOG08#80uvXYYJLf11iiiiiiii||||!!|i1LzxQQ0G0GoxuzXYzvzJ\nUujxuxrnjO00##GjnzYCCCLf1ii||iiiii|!!!;!iti|tzO0QG0QljunXXnnXU\nLYzXuxrnuOQ0##OrXJf11tft11i||||iiii1CYvuxrzUtfc0O0QOojurzvrrXU\nUYYYvnvrucOQ#0jYLznvrrvXCft1iCJ1tLXxo0crXUCCULXOx0#0QunuvznuvY\nvnnvvnvnnuOG0OnJrOooo0GGlrYLtXztCXrxuvCttft||1fjXj80OuvvnzvrnY\nnrxrvnzUzr0QGxYrnULLLJvxjxvJfzXtLUXzXUCLLLLfft1XXzG0cxvXvzzzzX\nvrnzzvvzvuO0GvUUCCLLLCCYzvXJLLttfCzzvnzzYYXUCLftzXOlcvCzvzXXYX\nrnYUvurnnucGGYJJUUYvvnvvnzzzUL1itUvnjlQjljxuzJfifnO0ozJXnzXXXY\nunXYnjurrvv8QJCUUYxl0QllcuvnzL|!1Uzuuv#GOCuxzLi|!JlOlxrzuvvvXU\njrnnxuruuux8OLJYzuQju8GcUcvrzf|!1CJvvXcozLCLti|!!1jozXvvnnxrzX\ncxxjcunrrcc0cfCJJzxuzoOzCnzvzLi!iffJnurzYCLt1|!!!ix0zCXvvvrnvn\nxjjlcrvvnxu0rtfffLYnnvzzzUUzYLi!|ttfYvvzUL1i|!!!|ir0jUvrXXXXXv\nzuxcuzznrujcn1tttfJXvvzXUCUUJLi!!i11tLLftiii!!!!|ivjrUvnvXUCJU\nfUYzzXznruurn1tttttfLLfLLCCJCt|!!||iii1t11i|!!!!|1XnXLnnvXJCCC\n!1CUXXXznrvvrtttt1111ttttLCJf1|!!|i||||||i|!!!!|i1YzUfnzXvYUUJ\nLUvzXzXXXvzvuffftt1i1iii1fUC1i|;;i11|||||||!!!|i11XXfLnzzrvvnv\nYvzzYXYYXuzXxCfftt1ii||i1LUL1i|!!|i11|||||!!!||i1fJtiJnvnrrrjj\nnnzXYUJXuxrUnXfLtt1i|||i1LL1fttttt|iti||||||||i1tfCtizrnvnrucl\ncxnzzvvurvcXJULfttt1iii11LCJuXJCncJ1i1iiiiiiii1ttff1trnnnnrrxj\nlxvUYuxnnxOxJJLLfttt1ii1tfUzunzYJYU|!ii1iiiiii11tfttCjrnvvnvnn\njuvYYjnvrucxCJLLffff11111tLJUYYU1|!;;!|i11111111ifYfXrnvvrnvvv\nvnvXrcvvrulnLCLLLLLLttt111tfLCLU1;;;;!|iii111111|LljjCYururrnv\nLLznujznnxxzCYCLCCLLfftttttffLfLt|;;|iii1ii11111|LOljz|xrrrurv\nLtUuujzvrrUcuxYLJCCLLfttfLfCnlcujjY1|tt1iii111ii|Ycjjv:nxurnnn\nzCJzXrzYxtvjnjnLJCCLLLLCJJvO0GG0OQGovnXfiiiii1iiircjxxCrjxunzv\nuXJJJXxuxCuxurrUCCCLLLLJuoGGQ0OlccjclxnLi||ii111tvojxrXujxunXv\nuzUUUYujnzuuuxlzLCCLffLJzrlolxuxrnrvC1LLtiii111tYJljurvrrrnzXz\nuvzYLLnjvYruuxlXCCCCLLCCCLUrjccccjzf1111f1111tfCOzvjruYrrrnnzX\nurrvCJucnYvrujxXXCJJJCCCLLCJYvnrnXLt1ii1tttttfLzloccunvrrrrnvv\nzvccvrjjjJrcxjvxxYUUUUJCLLLCCLLLLLf1iii1ttffLCYvlOcrYnunrrrnrr\n|iUjlljjjzz00Q0xljXzzXUJLLLfti||||i|||iitfLCUJUnl8Ojxunnnnrrxx\n!|ivOcjcjxzuoOxxoOovvzYJCLftt111i||!||i1fCJXXfJul0QOorXvvnuxxx\nYUJnjzzurnrruuxjcO%QuvzYCLLffttttii|||1fJYzzCtUro00ooxUXzvrxxr\nXCJzzffJJCznnzrclQ#@lznzYJCCLfLLLfttttLUzvXJLtYroG0oOxvzzzvnrn\nJftLUftfffCYXXYxOQ#%0YvvvXYJJCJJJJCCJYznzUCLf1vloGOoouvvnvvvnz\nzXftCftLYJCCYnzrOG8%0YYznrnvzzzzzzvvrrnzUCLft1nGo0oolnnrnnnzXY\nnvUUzJtfUCfJUUvuoG0##zUXXvruxxjjxxxunXYUCfttt1X#OoOOxvurnurzYU\nXrunrXtit1iffLnjOG8#%nJYYXzvrxxxxrnXUCCCft11ttJ0QcclunxnnjxnXY\nzXzzruUtJJLCiLuloOG8%uJUUUYXznnnvzYJCLLfttt1ttf00ocjjjxnnuurvz\nuJ1fvcrXnjrYfUxlxj00%jJUUUUYXzzzXYUCLfftt111tftx80Olujjurrrrrv\ncrJUncuvvuXfLXxxrcQ#%jJUUJJUXXXYUJLftt111tttt1ifXQ0occlcxrrurn\nccxvXnrvvvULLXxuuo8#@xCJJJJYXzzXXXXXznrujcccjunnXxG0Olllljruun\njjuUCYnnnnXJYzjjjQ%%#jujloO0QQQQQQQQQQQQQQ000O000ollcxcOljxuuu\nnrvCfUvrrrXJYvjOl88G00QQGGGGGGGQQQQQ000000000000000ocxxocxxrux\nnvvULLYznnXCUnxo0OOO00QQQQQQQGQQQQQQ0000000OO0OOOOOOllcjjcrnru\nrvjnJfCUYXXXznxlOoO000QQQQQGGGQQQQQQQ0000OOOOOO0000Oooolcjuuur\nrnurzXYYYJCXujoOOO0QQQQQQQQQQQQQQQQQQQ000000QQQGGQ0OOOOooolllc\nurxxxxnnzzjoO00QQQQQQQQGGQQQQQQQQQQQQQQQGQQQQQ0OOOOOOooOOOoOOO\nXnujcjrulQGQ00QQQQGGGQQQQQQQQGGGGGGGGQQQQ0OOOOO00000OOOOOooOOO\nUvrrrvxO0000OO0QQQQG00000GGGQQQQQQQQQQQ000000000000000QQ0QGG00\nvnnrxoG0000GGGGGQQQQQQQQQGGGGGGGGGGGGQQQQ00000000000OO000OQGQ0\nnXvuo0QQQG00oOOQGGGQQ00000QQQQQQQQQQQ00000000QQQQQ0OocxvYfrOoo\nxxclO00O00QlYUYzrxlO0QQQQQQQQQQQQQQQQQQQQ00OolcjxnzUCf1|!ilOOO\nOOO0000OOO0xJCCJJUXvrxcoOoOOOooollcccxrvYYYUUJCLt1||!;;;:v0oOO\noOOQ0000OO0Y|111fLJUYYYXXUJJJJCCCCCJJCf1111111iii||!!!!;fOOOO0\nOO0Q00000O0r|ii||i1tfLLLfft1tftttfffLLt1iiiiii|||||!!||!rQOOO0';
+const closedFace = 'uzUCUznnJt1UXJJXrjcxnvrjxnzzxjvUUYYvxjuvXnxjjxuruxjcocjcolrnnr\nrzYUXnrxrYUzzJJYzruvXzrjjrvznrzJJCJzxrxrXvuxclljjjccjnUzujnXzn\nxuvJYnnxlxnnvXYXznnXUXnnvXUUXvXzXXvYYJYrvvruuxxxclccjzCUvrnXXn\njxrYYvznxxrrrrrnrnzYYXYUJUrvucujucjxnXnYznrrzYYnjcclcrvXvuuvvn\njjxnXYYUYzrujcjjjuvYJUYnvjoocxxcoocjollrYzvvXUUnjcjjcjxrruxxuu\nxurzUUJCJYznjccocuvYxrcljOQ0Olo00OoOOjxxulnrzzvuclxuxcljunnnux\nuucrzzzzzXYznujljvXvolQQO00G0OQGG00QoccllQcxzzvuclxuxcocunzXrx\nrxOojurnnvUYvvnunrcujoQ0GGGGQ0QQQ0QQ0OoO0OOluvzrjcrXvjcxrnzzrx\nuullccxrrrXYvzzzvuxc0o0G0GG00oOQ0000Q0QQ000OccjXruvXznnvvrvzvr\njxjjxxxrrrvzvXnnrxl0GG0QGGQOclloO00QQ000Q0OOocluvvYUUUUznrvXzv\nuxjxrujunvnnvnunxl0GGGG0OOocjOoxjloO000QQOooOlccjzt1ffCUnxrvXX\nzvuuuccuvzvznjncoOQ0GQOcjxxucQQxznuxco0QQ0OO0Oljllf11fftUruvXX\nYUznulcrvvzzjuulQQQQQoxvXXvnj0OrCLJYzucOQ00OOOllcluCfCCLJnxrnn\nYUJJzuxnnnnxluc0QGGQojnYUzujjoczJCCLJXrcOOO0000ocjOvCCYYYvuuux\nXUCJXnxrrnrcxco0QGG0jnXUJYnrjojnzzzUJXnxcloOQQOolO0jYUXXXzzXXr\nvYJUznuurnnjco0G0G0lxvXvzvnrlounvzzzXYznuloOOOOoco0lnzXzzzYCUz\nuvYYzzvnvXujo000QOocxrruurvuOorXUUYUYYYvuclooooolcOOjrzXzzXXvv\njrzYYJUzzXjoO00OOOoccxnvXUJXouffttfLCCJXujcccloooc00lrnvnnvnuu\nnnnXUJYzznl0QQQ0O0oljvJCCCCCYL111ii1fLLJnjcjjcooooO0luruuuruuu\nfLXzzzvnvu0GGG0O0Q0lnULLfLfft111ii|iitLCzxccjjclo00Oojvzvujjxu\n!|Czrnznrl0GGQ0QQGQxJLfLttttt11iii|||itJzxcllljcloQ0Ocvzvuclcx\ni|fXrnzvuOQGQQOQG00nJLCCtttt1111iii|ii1fUuoOoOjjo0Q00jnrucolcj\nULfXrnvzuOQ00Q000GlzYJUCttt111111iiii11tLYcQ0QojlOo0Gxvrjlcjjr\nrvYvrrvzjQOG0Q080OuYYYYCfft1111111111111tLXcGGQooo0G0uXznvzvrv\nnrruurvvc0lG8088GczYXXJCLtt111111iiiii111fJr080O00QQ0xXUXYUYzz\nrxjjxunncooQ#8#0orzXzYCLf1111iiiii|||||i1tLXj00Q0QG0OuvYYXYXzY\nxlcjxrnrcOG08#80uvXYYJLf11iiiiiiii||||!!|i1LzxQQ0G0GoxuzXYzvzJ\nUujxuxrnjO00##GjnzYCCCLf1ii||iiiii|!!!;!iti|tzO0QG0QljunXXnnXU\nLYzXuxrnuOQ0##OrXJf11tft11i||||iiii1CYvuxrzUtfc0O0QOojurzvrrXU\nUYYYvnvrucOQ#0jYLznvrrvXCft1iCJ1tLXxo0crXUCCULXOx0#0QunuvznuvY\nvnnvvnvnnuOG0OnJr0ooo0GGluXLtXztCXrxuvCttft||1fjXj80OuvvnzvrnY\nnrxrvnzUzr0QGxYrvJfffCzujuzCfzXtLUXXYJLLLfft11iYXzG0cxvXvzzzzX\nvrnzzvvzvuO0GvUUYnuruuuxjcjnJfttfCXnujjcjjuuuuvCzzOlcvCzvzXXYX\nrnYUvurnnucGGYJCj0vxxxuuxnrGvf1itUzjGo0o0oljnXGXtnO0ozJXnzXXXY\nunXYnjurrvv8QJCUUjOlOQlcjjOjXL|!1UzrlQ0QlfnxuOv!!JlOlxrzuvvvXU\njrnnxuruuux8OLJYzuGGQ0QQQGxnzf|!1CJvvx0G0coO0z!!!1jozXvvnnxrzX\ncxxjcunrrcc0cfCJUzuuroorYnXnzLi!iffJnrrnurnC1!!!!ix0zCXvvvrnvn\nxjjlcrvvnxu0rtfffLYnnvvXzUUzYLi!|ttfYvvXJti|||!!|ir0jUvrXXXXXv\nzuxcuzznrujcn1tttfJXvvzXUCUUJLi!!i11tLLft1ii!!!!|ivjrUvnvXUCJU\nfUYzzXznruurn1tttttfLLfLLCCJCt|!!||iii1t11i|!!!!|1XnXLnnvXJCCC\n!1CUXXXznrvvrtttt1111ttttLCJf1|!!|i||||||i|!!!!|i1YzUfnzXvYUUJ\nLUvzXzXXXvzvuffftt1i1iii1fUC1i|;;i11|||||||!!!|i11XXfLnzzrvvnv\nYvzzYXYYXuzXxCfftt1ii||i1LUL1i|!!|i11|||||!!!||i1fJtiJnvnrrrjj\nnnzXYUJXuxrUnXfLtt1i|||i1LL1fttttt|iti||||||||i1tfCtizrnvnrucl\ncxnzzvvurvcXJULfttt1iii11LCJuXJCncJ1i1iiiiiiii1ttff1trnnnnrrxj\nlxvUYuxnnxOxJJLLfttt1ii1tfUzunzYJYU|!ii1iiiiii11tfttCjrnvvnvnn\njuvYYjnvrucxCJLLffff11111tLJUYYU1|!;;!|i11111111ifYfXrnvvrnvvv\nvnvXrcvvrulnLCLLLLLLttt111tfLCLU1;;;;!|iii111111|LljjCYururrnv\nLLznujznnxxzCYCLCCLLfftttttffLfLt|;;|iii1ii11111|LOljz|xrrrurv\nLtUuujzvrrUcuxYLJCCLLfttfLfCnlcujjY1|tt1iii111ii|Ycjjv:nxurnnn\nzCJzXrzYxtvjnjnLJCCLLLLCJJvO0GG0OQGovnXfiiiii1iiircjxxCrjxunzv\nuXJJJXxuxCuxurrUCCCLLLLJuoGGQ0OlccjclxnLi||ii111tvojxrXujxunXv\nuzUUUYujnzuuuxlzLCCLffLJzrlolxuxrnrvC1LLtiii111tYJljurvrrrnzXz\nuvzYLLnjvYruuxlXCCCCLLCCCLUrjccccjzf1111f1111tfCOzvjruYrrrnnzX\nurrvCJucnYvrujxXXCJJJCCCLLCJYvnrnXLt1ii1tttttfLzloccunvrrrrnvv\nzvccvrjjjJrcxjvxxYUUUUJCLLLCCLLLLLf1iii1ttffLCYvlOcrYnunrrrnrr\n|iUjlljjjzz00Q0xljXzzXUJLLLfti||||i|||iitfLCUJUnl8Ojxunnnnrrxx\n!|ivOcjcjxzuoOxxoOovvzYJCLftt111i||!||i1fCJXXfJul0QOorXvvnuxxx\nYUJnjzzurnrruuxjcO%QuvzYCLLffttttii|||1fJYzzCtUro00ooxUXzvrxxr\nXCJzzffJJCznnzrclQ#@lznzYJCCLfLLLfttttLUzvXJLtYroG0oOxvzzzvnrn\nJftLUftfffCYXXYxOQ#%0YvvvXYJJCJJJJCCJYznzUCLf1vloGOoouvvnvvvnz\nzXftCftLYJCCYnzrOG8%0YYznrnvzzzzzzvvrrnzUCLft1nGo0oolnnrnnnzXY\nnvUUzJtfUCfJUUvuoG0##zUXXvruxxjjxxxunXYUCfttt1X#OoOOxvurnurzYU\nXrunrXtit1iffLnjOG8#%nJYYXzvrxxxxrnXUCCCft11ttJ0QcclunxnnjxnXY\nzXzzruUtJJLCiLuloOG8%uJUUUYXznnnvzYJCLLfttt1ttf00ocjjjxnnuurvz\nuJ1fvcrXnjrYfUxlxj00%jJUUUUYXzzzXYUCLfftt111tftx80Olujjurrrrrv\ncrJUncuvvuXfLXxxrcQ#%jJUUJJUXXXYUJLftt111tttt1ifXQ0occlcxrrurn\nccxvXnrvvvULLXxuuo8#@xCJJJJYXzzXXXXXznrujcccjunnXxG0Olllljruun\njjuUCYnnnnXJYzjjjQ%%#jujloO0QQQQQQQQQQQQQQ000O000ollcxcOljxuuu\nnrvCfUvrrrXJYvjOl88G00QQGGGGGGGQQQQQ000000000000000ocxxocxxrux\nnvvULLYznnXCUnxo0OOO00QQQQQQQGQQQQQQ0000000OO0OOOOOOllcjjcrnru\nrvjnJfCUYXXXznxlOoO000QQQQQGGGQQQQQQQ0000OOOOOO0000Oooolcjuuur\nrnurzXYYYJCXujoOOO0QQQQQQQQQQQQQQQQQQQ000000QQQGGQ0OOOOooolllc\nurxxxxnnzzjoO00QQQQQQQQGGQQQQQQQQQQQQQQQGQQQQQ0OOOOOOooOOOoOOO\nXnujcjrulQGQ00QQQQGGGQQQQQQQQGGGGGGGGQQQQ0OOOOO00000OOOOOooOOO\nUvrrrvxO0000OO0QQQQG00000GGGQQQQQQQQQQQ000000000000000QQ0QGG00\nvnnrxoG0000GGGGGQQQQQQQQQGGGGGGGGGGGGQQQQ00000000000OO000OQGQ0\nnXvuo0QQQG00oOOQGGGQQ00000QQQQQQQQQQQ00000000QQQQQ0OocxvYfrOoo\nxxclO00O00QlYUYzrxlO0QQQQQQQQQQQQQQQQQQQQ00OolcjxnzUCf1|!ilOOO\nOOO0000OOO0xJCCJJUXvrxcoOoOOOooollcccxrvYYYUUJCLt1||!;;;:v0oOO\noOOQ0000OO0Y|111fLJUYYYXXUJJJJCCCCCJJCf1111111iii||!!!!;fOOOO0\nOO0Q00000O0r|ii||i1tfLLLfft1tftttfffLLt1iiiiii|||||!!||!rQOOO0';
+const portrait = document.getElementById("portrait");
 
-const screen = document.getElementById("screen");
-const ctx = screen.getContext("2d");
+function showOpen() { portrait.textContent = openFace; }
+function showClosed() { portrait.textContent = closedFace; }
 
-const art = document.createElement("canvas");
-art.width = 480;
-art.height = 560;
-
-const a = art.getContext("2d");
-
-const W = art.width;
-const H = art.height;
-
-const chars = "  .,:;!|i1tfLCJUYXzvnruxjcloO0QG08#%@";
-
-screen.width = 840;
-screen.height = 980;
-
-let blink = 0;
-let lastBlink = 0;
-let nextBlink = 2500;
-
-function gradient(x, y, w, h, c1, c2) {
-  const g = a.createLinearGradient(x,y,x+w,y+h);
-  g.addColorStop(0,c1);
-  g.addColorStop(1,c2);
-  return g;
+function blink() {
+  showClosed();
+  setTimeout(showOpen, 160);
+  setTimeout(blink, 2200 + Math.random() * 2400);
 }
 
-function drawPortrait(t) {
-
-  a.clearRect(0,0,W,H);
-
-  // Background
-  const bg = a.createRadialGradient(240,260,20,240,280,350);
-  bg.addColorStop(0,"#252525");
-  bg.addColorStop(1,"#020202");
-
-  a.fillStyle = bg;
-  a.fillRect(0,0,W,H);
-
-  // Hair behind face
-  a.fillStyle = "#100d12";
-  a.beginPath();
-  a.ellipse(240,245,153,205,0,0,Math.PI*2);
-  a.fill();
-
-  // Hair strands
-  a.strokeStyle = "#40303b";
-  a.lineWidth = 3;
-
-  for(let i=0;i<35;i++){
-    a.beginPath();
-    a.moveTo(100+i*8,150);
-    a.quadraticCurveTo(
-      110+i*7,
-      30+(i%5)*15,
-      130+i*6,
-      300
-    );
-    a.stroke();
-  }
-
-  // Face
-  const skin = a.createRadialGradient(
-    190,210,20,240,270,220
-  );
-
-  skin.addColorStop(0,"#f4c5a7");
-  skin.addColorStop(.6,"#bd826c");
-  skin.addColorStop(1,"#70473f");
-
-  a.fillStyle = skin;
-  a.beginPath();
-  a.moveTo(120,170);
-  a.bezierCurveTo(110,80,360,80,360,180);
-  a.bezierCurveTo(380,340,310,450,240,465);
-  a.bezierCurveTo(160,445,100,330,120,170);
-  a.fill();
-
-  // Forehead hair
-  a.fillStyle = "#171016";
-  a.beginPath();
-  a.moveTo(110,180);
-  a.quadraticCurveTo(100,45,240,60);
-  a.quadraticCurveTo(365,60,365,185);
-  a.quadraticCurveTo(320,125,270,120);
-  a.quadraticCurveTo(190,155,110,180);
-  a.fill();
-
-  // Eyebrows
-  a.strokeStyle = "#281c1b";
-  a.lineWidth = 10;
-  a.lineCap = "round";
-
-  a.beginPath();
-  a.moveTo(145,205);
-  a.quadraticCurveTo(180,180,208,205);
-  a.stroke();
-
-  a.beginPath();
-  a.moveTo(270,205);
-  a.quadraticCurveTo(300,180,335,205);
-  a.stroke();
-
-  // Eyes
-  const openness = 1 - blink;
-
-  function drawEye(x,y) {
-
-    a.save();
-
-    a.translate(x,y);
-    a.scale(1,Math.max(.04,openness));
-
-    a.fillStyle = "#fff0df";
-    a.beginPath();
-    a.ellipse(0,0,33,15,0,0,Math.PI*2);
-    a.fill();
-
-    a.fillStyle = "#432a20";
-    a.beginPath();
-    a.ellipse(0,0,13,14,0,0,Math.PI*2);
-    a.fill();
-
-    a.fillStyle = "#090909";
-    a.beginPath();
-    a.arc(0,0,8,0,Math.PI*2);
-    a.fill();
-
-    a.fillStyle = "white";
-    a.beginPath();
-    a.arc(-4,-5,4,0,Math.PI*2);
-    a.fill();
-
-    a.restore();
-
-    // Eyelashes
-    a.strokeStyle = "#261719";
-    a.lineWidth = 3;
-
-    a.beginPath();
-    a.moveTo(-30,0);
-    a.quadraticCurveTo(0,-20,30,0);
-    a.stroke();
-  }
-
-  drawEye(178,240);
-  drawEye(302,240);
-
-  // Nose
-  a.strokeStyle = "#885b50";
-  a.lineWidth = 4;
-
-  a.beginPath();
-  a.moveTo(240,245);
-  a.quadraticCurveTo(230,300,220,320);
-  a.quadraticCurveTo(240,335,258,320);
-  a.stroke();
-
-  // Lips
-  a.fillStyle = "#9c263f";
-
-  a.beginPath();
-  a.moveTo(205,365);
-  a.quadraticCurveTo(225,348,240,360);
-  a.quadraticCurveTo(260,348,278,365);
-  a.quadraticCurveTo(240,400,205,365);
-  a.fill();
-
-  a.strokeStyle = "#531a25";
-  a.lineWidth = 2;
-
-  a.beginPath();
-  a.moveTo(207,365);
-  a.quadraticCurveTo(240,373,276,365);
-  a.stroke();
-
-  // Bindi
-  a.fillStyle = "#b40035";
-  a.beginPath();
-  a.arc(240,170,6,0,Math.PI*2);
-  a.fill();
-
-  // Earrings
-  a.strokeStyle = "#d7ae60";
-  a.lineWidth = 5;
-
-  a.beginPath();
-  a.arc(110,300,17,0,Math.PI*2);
-  a.stroke();
-
-  a.beginPath();
-  a.arc(370,300,17,0,Math.PI*2);
-  a.stroke();
-
-  // ASCII conversion
-  const small = document.createElement("canvas");
-  const cols = 105;
-  const rows = 122;
-
-  small.width = cols;
-  small.height = rows;
-
-  const s = small.getContext("2d");
-  s.drawImage(art,0,0,cols,rows);
-
-  const pixels = s.getImageData(0,0,cols,rows).data;
-
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0,0,screen.width,screen.height);
-
-  ctx.font = "9px monospace";
-  ctx.textBaseline = "top";
-
-  const cellW = 8;
-  const cellH = 8;
-
-  for(let y=0;y<rows;y++) {
-    for(let x=0;x<cols;x++) {
-
-      const i=(y*cols+x)*4;
-
-      const r=pixels[i];
-      const g=pixels[i+1];
-      const b=pixels[i+2];
-
-      const brightness =
-        (r*.299+g*.587+b*.114)/255;
-
-      const index = Math.floor(
-        brightness*(chars.length-1)
-      );
-
-      const char=chars[index];
-
-      ctx.fillStyle =
-        `rgb(${Math.min(255,r+30)},${Math.min(255,g+30)},${Math.min(255,b+30)})`;
-
-      ctx.fillText(
-        char,
-        x*cellW,
-        y*cellH
-      );
-    }
-  }
-}
-
-function animate(time) {
-
-  if(!lastBlink) lastBlink=time;
-
-  const elapsed=time-lastBlink;
-
-  if(elapsed>nextBlink && blink===0) {
-    blink=0.01;
-    lastBlink=time;
-  }
-
-  if(blink>0) {
-    blink+=0.18;
-
-    if(blink>=1) {
-      blink=1;
-      setTimeout(()=>{blink=0;},100);
-      nextBlink=2500+Math.random()*2500;
-      lastBlink=time;
-    }
-  }
-
-  drawPortrait(time);
-  requestAnimationFrame(animate);
-}
-
-requestAnimationFrame(animate);
-
+showOpen();
+setTimeout(blink, 1800);
 </script>
-
 </body>
 </html>
